@@ -1,170 +1,273 @@
-/* ═══════════════════════════════════════════════════
-   AKSHAYAGUNA™  ·  main.js v4  ·  Production-ready
-═══════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   AKSHAYGUNA™  ·  main.js v5  ·  Lean, accessible, zero-slop
+   Removed: cursor glow, magnetic buttons, count-up, parallax
+   Fixed: reveal/hover CSS collision via post-reveal cleanup
+═══════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
-  /* 1 ── Nav shrink on scroll */
-  const nav = document.getElementById('navbar');
-  if (nav) {
-    const tick = () => nav.classList.toggle('scrolled', window.scrollY > 50);
-    window.addEventListener('scroll', tick, { passive:true });
-    tick();
-  }
+  const cfg = window.AKG || {
+    waNumber: '919312438306',
+    waLink: (msg) => `https://wa.me/919312438306?text=${encodeURIComponent(msg)}`
+  };
 
-  /* 2 ── Hamburger / mobile overlay */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1 ── Nav shrink + scroll progress line */
+  const nav = document.getElementById('navbar');
+  const progress = document.getElementById('scrollProgress');
+  let ticking = false;
+
+  const updateScrollUI = () => {
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('scrolled', y > 50);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progress.style.transform = `scaleX(${pct})`;
+    }
+
+    const fab = document.getElementById('waFab');
+    if (fab) {
+      const enquiry = document.getElementById('enquiry');
+      const heroEnd = Math.min(window.innerHeight * 0.72, 620);
+      let hideForEnquiry = false;
+      if (enquiry) {
+        const rect = enquiry.getBoundingClientRect();
+        hideForEnquiry = rect.top < window.innerHeight * 0.85 && rect.bottom > 100;
+      }
+      fab.classList.toggle('visible', y > heroEnd && !hideForEnquiry);
+    }
+
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(updateScrollUI);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateScrollUI();
+
+  /* 2 ── Accessible Hamburger / Mobile Overlay with focus management */
   const ham = document.getElementById('hamburger');
   const mob = document.getElementById('mobileNav');
   if (ham && mob) {
-    const close = () => {
+    const focusables = () => Array.from(mob.querySelectorAll('a, button'));
+
+    const closeMenu = (returnFocus = false) => {
       mob.classList.remove('open');
       ham.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+      ham.setAttribute('aria-label', 'Open menu');
+      mob.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (returnFocus) ham.focus();
     };
+
+    const openMenu = () => {
+      mob.classList.add('open');
+      ham.classList.add('open');
+      ham.setAttribute('aria-expanded', 'true');
+      ham.setAttribute('aria-label', 'Close menu');
+      mob.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const items = focusables();
+      if (items.length) setTimeout(() => items[0].focus(), 60);
+    };
+
     ham.addEventListener('click', () => {
-      const open = mob.classList.toggle('open');
-      ham.classList.toggle('open', open);
-      document.body.style.overflow = open ? 'hidden' : '';
+      mob.classList.contains('open') ? closeMenu(true) : openMenu();
     });
-    mob.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  }
 
-  /* 3 ── Scroll reveal — IntersectionObserver */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-    });
-  }, { threshold:0.07, rootMargin:'0px 0px -24px 0px' });
+    mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
 
-  document.querySelectorAll('.fade-up,.fade-left,.scale-in').forEach(el => io.observe(el));
-
-  /* 4 ── Auto-stagger grid children */
-  const gridSelectors = '.prod-grid,.products-full-grid,.links-grid,.brand-row,.client-row,.contact-actions';
-  const childSelectors = '.prod-card,.prod-full-card,.link-card,.brand-logo,.client-chip,.cta-btn';
-  document.querySelectorAll(gridSelectors).forEach(grid => {
-    const kids = grid.querySelectorAll(childSelectors);
-    kids.forEach((c, i) => {
-      if (!c.classList.contains('fade-up') && !c.classList.contains('scale-in')) {
-        c.classList.add('scale-in');
-        c.style.transitionDelay = `${i * 0.055}s`;
-      }
-    });
-    const gio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.querySelectorAll('.scale-in,.fade-up').forEach(c => c.classList.add('visible'));
-          gio.unobserve(e.target);
-        }
-      });
-    }, { threshold:0.04 });
-    gio.observe(grid);
-  });
-
-  /* 5 ── Counter animation for .stat-num */
-  document.querySelectorAll('.stat-num').forEach(el => {
-    const cio = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        const raw  = el.textContent.trim();
-        const num  = parseFloat(raw);
-        if (isNaN(num)) {
-          // non-numeric e.g. "Delhi" — just pop in
-          el.style.cssText += 'opacity:0;transform:translateY(8px)';
-          requestAnimationFrame(() => {
-            el.style.transition = 'opacity .7s var(--spring,ease), transform .7s var(--spring,ease)';
-            el.style.opacity = '1'; el.style.transform = 'none';
-          });
-        } else {
-          const sfx  = raw.replace(String(num), '');
-          const dur  = 1100;
-          const t0   = performance.now();
-          const ease = t => 1 - Math.pow(1 - t, 3);
-          const tick = now => {
-            const t   = Math.min((now - t0) / dur, 1);
-            const val = num * ease(t);
-            el.textContent = (Number.isInteger(num) ? Math.round(val) : val.toFixed(1)) + sfx;
-            if (t < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-        cio.unobserve(el);
-      });
-    }, { threshold:.5 });
-    cio.observe(el);
-  });
-
-  /* 6 ── Subtle hero parallax (desktop only) */
-  if (window.matchMedia('(min-width:769px)').matches) {
-    const bg = document.querySelector('.hero-bg, .page-hero-bg');
-    if (bg) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY < window.innerHeight * 1.5)
-          bg.style.transform = `translateY(${window.scrollY * .22}px)`;
-      }, { passive:true });
-    }
-  }
-
-  /* 7 ── Magnetic buttons (desktop only) */
-  if (window.matchMedia('(min-width:769px)').matches) {
-    document.querySelectorAll('.btn-solid,.cta-btn-primary').forEach(btn => {
-      btn.addEventListener('mousemove', e => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width  / 2) * .14;
-        const y = (e.clientY - r.top  - r.height / 2) * .14;
-        btn.style.transform = `translate(${x}px,${y - 2}px)`;
-      });
-      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-    });
-  }
-
-  /* 8 ── WhatsApp form */
-  document.querySelectorAll('#waForm').forEach(form => {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const input = this.querySelector('.wa-input');
-      if (!input) return;
-      const num = input.value.trim().replace(/\D/g, '');
-      if (num.length < 10) {
-        input.style.borderColor = '#c0392b';
-        input.style.animation   = 'shake .4s';
-        setTimeout(() => { input.style.borderColor = ''; input.style.animation = ''; }, 1200);
+    document.addEventListener('keydown', (e) => {
+      if (!mob.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        closeMenu(true);
         return;
       }
-      const msg = encodeURIComponent("Hi AKSHAYGUNA! I'd like to enquire about your aluminium products and interior solutions.");
-      window.open('https://wa.me/917428096601?text=' + msg, '_blank');
-      input.value = '';
+      if (e.key === 'Tab') {
+        const items = focusables();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* 3 ── Reveal engine with permanent post-reveal cleanup (fixes hover collision) */
+  const revealTargets = Array.from(document.querySelectorAll('[data-reveal], .fade-up, .fade-left, .scale-in'));
+
+  const finishReveal = (el) => {
+    el.classList.add('revealed', 'visible');
+    el.classList.remove('fade-up', 'fade-left', 'scale-in');
+    el.removeAttribute('data-reveal');
+    el.style.transitionDelay = '';
+    el.style.transition = '';
+    el.style.transform = '';
+    el.style.opacity = '';
+  };
+
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(finishReveal);
+  } else {
+    // Normalize legacy classes to data-reveal
+    revealTargets.forEach((el) => {
+      if (!el.hasAttribute('data-reveal')) {
+        if (el.classList.contains('scale-in')) el.setAttribute('data-reveal', 'scale');
+        else if (el.classList.contains('fade-left')) el.setAttribute('data-reveal', 'left');
+        else el.setAttribute('data-reveal', 'up');
+      }
+    });
+
+    // Auto-stagger grid children cleanly (max 6 items per chain)
+    document.querySelectorAll('.prod-grid, .products-full-grid, .links-grid, .work-grid, .why-grid, .contact-actions').forEach((grid) => {
+      const kids = grid.querySelectorAll('[data-reveal]');
+      kids.forEach((kid, idx) => {
+        if (!kid.dataset.delay && idx > 0) {
+          kid.dataset.delay = String(Math.min(idx, 5) * 60);
+        }
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const delay = parseInt(el.dataset.delay || '0', 10);
+        if (delay) el.style.transitionDelay = `${delay}ms`;
+        el.classList.add('is-in');
+        io.unobserve(el);
+
+        // Once reveal finishes, strip reveal attrs/inline styles so native :hover owns transform/transition
+        const cleanupMs = delay + 900;
+        window.setTimeout(() => finishReveal(el), cleanupMs);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    revealTargets.forEach((el) => io.observe(el));
+
+    // Failsafe: never leave any content permanently hidden
+    window.setTimeout(() => {
+      document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.15) finishReveal(el);
+      });
+    }, 2000);
+  }
+
+  /* 4 ── Enquiry v2 Form (chips + name/area/note -> prefilled WhatsApp message) */
+  document.querySelectorAll('#waForm').forEach((form) => {
+    const chips = form.querySelectorAll('.chip-btn');
+    let selectedTopic = 'Modular Kitchen';
+
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        selectedTopic = btn.dataset.topic || btn.textContent.trim();
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = form.querySelector('[name="name"]');
+      const areaInput = form.querySelector('[name="area"]');
+      const noteInput = form.querySelector('[name="note"]');
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const area = areaInput ? areaInput.value.trim() : '';
+      const note = noteInput ? noteInput.value.trim() : '';
+
+      const parts = [`Hi AKSHAYGUNA! I'd like to enquire about: ${selectedTopic}.`];
+      if (name) parts.push(`Name: ${name}`);
+      if (area) parts.push(`Area: ${area}`);
+      if (note) parts.push(`Details: ${note}`);
+
+      const url = cfg.waLink(parts.join('\n'), 'Enquiry Form');
+      window.open(url, '_blank', 'noopener');
+
       const thanks = document.getElementById('waThanks');
-      if (thanks) { thanks.style.display = 'block'; setTimeout(() => thanks.style.display = 'none', 5000); }
+      if (thanks) {
+        thanks.style.display = 'block';
+        window.setTimeout(() => { thanks.style.display = 'none'; }, 6000);
+      }
+      form.reset();
+      if (chips.length) {
+        chips.forEach((c, i) => {
+          c.classList.toggle('active', i === 0);
+          c.setAttribute('aria-pressed', String(i === 0));
+        });
+        selectedTopic = chips[0].dataset.topic || chips[0].textContent.trim();
+      }
     });
   });
 
-  /* 9 ── Soft cursor glow (desktop only) */
-  if (window.matchMedia('(min-width:900px)').matches &&
-      !window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    const glow = document.createElement('div');
-    Object.assign(glow.style, {
-      position:'fixed', width:'300px', height:'300px', borderRadius:'50%',
-      pointerEvents:'none', zIndex:'0',
-      background:'radial-gradient(circle,rgba(58,107,48,.065) 0%,transparent 70%)',
-      transform:'translate(-50%,-50%)', top:'-600px', left:'-600px',
-      mixBlendMode:'screen',
-    });
-    document.body.appendChild(glow);
-    let mx = 0, my = 0, gx = 0, gy = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    (function loop() {
-      gx += (mx - gx) * .07; gy += (my - gy) * .07;
-      glow.style.left = gx + 'px'; glow.style.top = gy + 'px';
-      requestAnimationFrame(loop);
-    })();
-  }
+  /* 5 ── Native <dialog> lightbox for Our Work photos */
+  const lightbox = document.getElementById('workLightbox');
+  if (lightbox) {
+    const lbImg = lightbox.querySelector('img');
+    const lbCap = lightbox.querySelector('figcaption');
+    const lbClose = lightbox.querySelector('.lb-close');
 
-  /* 10 ── Respect prefers-reduced-motion */
-  if (window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    document.querySelectorAll('.fade-up,.fade-left,.scale-in').forEach(el => {
-      el.style.transition = 'none'; el.classList.add('visible');
+    document.querySelectorAll('[data-lightbox]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!lbImg || !lbCap) return;
+        lbImg.src = trigger.dataset.lightbox;
+        lbImg.alt = trigger.dataset.alt || '';
+        lbCap.textContent = trigger.dataset.caption || '';
+        lightbox.showModal();
+      });
+    });
+
+    if (lbClose) lbClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
     });
   }
 
+  /* 6 ── Products sticky category jump bar active state */
+  const jumpLinks = document.querySelectorAll('.cat-jump a');
+  if (jumpLinks.length && 'IntersectionObserver' in window) {
+    const sections = Array.from(jumpLinks)
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const sio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = '#' + entry.target.id;
+        jumpLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach((sec) => sio.observe(sec));
+  }
+
+  /* 7 ── Analytics-ready click delegation (safe no-op if GA4/Meta Pixel not loaded) */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-track]');
+    if (!a) return;
+    const ev = a.dataset.track;
+    const src = a.dataset.source || window.location.pathname;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', ev, { source: src });
+    }
+    if (ev === 'wa_click' && typeof window.fbq === 'function') {
+      window.fbq('track', 'Contact', { content_name: src });
+    }
+  });
 })();

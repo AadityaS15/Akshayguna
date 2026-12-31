@@ -1,98 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Products — AKSHAYGUNA™ by Shiv Shakti</title>
-  <meta name="description" content="Browse our full range — telescopic ladders, cloth stands, shoe racks, modular kitchens, wardrobes, partitions, and bespoke interiors."/>
+  <meta name="theme-color" content="#080a08"/>
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Products — Ladders, Cloth Stands, Shoe Racks, Kitchens &amp; Partitions | AKSHAYGUNA™</title>
+  <meta name="description" content="Browse AKSHAYGUNA™ aluminium products: telescopic ladders, cloth stands (₹2,999), shoe racks (₹2,999), modular kitchens, wardrobes, partitions &amp; bespoke interiors in East Delhi."/>
+  <link rel="canonical" href="https://akshayguna.in/products.html"/>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Products — AKSHAYGUNA™ by Shiv Shakti"/>
+  <meta property="og:description" content="Precision-built aluminium utility products, modular kitchens, wardrobes, partitions and bespoke interiors."/>
+  <meta property="og:url" content="https://akshayguna.in/products.html"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Jost:wght@200;300;400;500&display=swap"/>
   <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div id="scrollProgress" aria-hidden="true"></div>
 
-<nav id="navbar">
+<nav id="navbar" aria-label="Primary navigation">
   <a href="index.html" class="brand">
     <span class="brand-name">AKSHAYGUNA™</span>
-    <span class="brand-sub">by Shiv Shakti · Aluminum Products & Bespoke Interiors</span>
+    <span class="brand-sub">by Shiv Shakti · Aluminum Products &amp; Bespoke Interiors</span>
   </a>
   <ul class="nav-links">
     <li><a href="index.html">Home</a></li>
     <li><a href="products.html" class="active">Products</a></li>
+    <li><a href="tools.html">Tools</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <li><a href="https://drive.google.com/file/d/1qMHBUvdm9QIzwfq66MYqhXKbR0ABs6IK/view?usp=sharing" target="_blank" class="nav-cta">Download Catalogue</a></li>
+    <li><a href="assets/AKSHAYGUNA-Product-Catalogue-2026.pdf" download class="nav-cta" data-track="catalogue_download" data-source="products_nav">Download Catalogue</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Open menu">
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
     <span></span><span></span><span></span>
   </button>
 </nav>
-<div class="mobile-nav" id="mobileNav">
+
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
   <a href="index.html">Home</a>
   <a href="products.html">Products</a>
+  <a href="tools.html">Interactive Tools</a>
   <a href="contact.html">Contact</a>
-  <a href="https://drive.google.com/file/d/1qMHBUvdm9QIzwfq66MYqhXKbR0ABs6IK/view?usp=sharing" target="_blank">Download Catalogue</a>
+  <a href="assets/AKSHAYGUNA-Product-Catalogue-2026.pdf" download data-track="catalogue_download" data-source="products_mobile_nav">Download Catalogue</a>
 </div>
 
-<main>
+<main id="main-content">
 
 <div class="page-hero" style="border-top:none">
   <div class="page-hero-bg"></div>
   <div class="hero-lines"><span></span><span></span><span></span></div>
   <div class="page-hero-content">
-    <p class="label fade-up">Professional Grade Aluminum</p>
-    <h1 class="fade-up">Our Products</h1>
+    <p class="label" data-reveal="up">Professional Grade Aluminum</p>
+    <h1 data-reveal="up">Our Products</h1>
   </div>
 </div>
 
-<!-- INTRO -->
-<section>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;">
-    <div>
-      <p class="label fade-up">What We Offer</p>
-      <div class="divider fade-up"></div>
-      <p class="body fade-up">Every product we manufacture reflects our commitment to strength, precision, and timeless design. From everyday utility products to full bespoke interior systems — all built in aluminum for longevity and modern living.</p>
-    </div>
-    <div class="fade-up" style="border-left:1px solid var(--border);padding-left:5vw;">
-      <p style="font-family:var(--serif);font-size:clamp(1rem,2vw,1.1rem);font-style:italic;color:var(--white);line-height:1.65;">Every system we create reflects our commitment to quality materials, reliable craftsmanship, and attention to detail.</p>
-    </div>
-  </div>
-</section>
+<div class="cat-jump" aria-label="Product categories">
+  <a href="#utility" class="active">Utility Products</a>
+  <a href="#systems">Interior Systems</a>
+  <a href="#bespoke">Bespoke Interiors</a>
+  <a href="tools.html#kitchen">Kitchen Cost Estimator ↗</a>
+  <a href="tools.html#door">Glass &amp; Frame Visualizer ↗</a>
+</div>
 
 <!-- ══ UTILITY PRODUCTS ══ -->
-<section>
-  <p class="label fade-up">Utility Products</p>
-  <h2 class="h2 fade-up" style="margin-top:.8rem;">Precision-Built for<br/>Everyday Living</h2>
-  <div class="divider fade-up"></div>
-  <div class="products-full-grid" style="margin-top:2.5rem;">
+<section id="utility">
+  <p class="label" data-reveal="up">Utility Products</p>
+  <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Precision-Built for<br/>Everyday Living</h2>
+  <div class="divider" data-reveal="up"></div>
+  <div class="products-full-grid" style="margin-top:2.2rem;">
 
-    <!-- Save as: images/ladder.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/ladder.png" alt="Telescopic Ladder" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'1\'/><line x1=\'8\' y1=\'3\' x2=\'8\' y2=\'21\'/><line x1=\'16\' y1=\'3\' x2=\'16\' y2=\'21\'/><line x1=\'3\' y1=\'8\' x2=\'21\' y2=\'8\'/><line x1=\'3\' y1=\'14\' x2=\'21\' y2=\'14\'/></svg><span>ladder.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/ladder-800.webp" srcset="images/ladder-480.webp 480w, images/ladder-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="800" height="1200" alt="Telescopic aluminium ladder" loading="lazy" decoding="async" style="object-position:center 40%"/>
+      </div>
       <div class="prod-full-body">
         <div class="prod-full-tag">Utility · 01</div>
-        <div class="prod-full-name">Telescopic Ladder</div>
-        <div class="prod-full-desc">Precision-engineered for strength, stability, and compact modern living. Collapses to a fraction of its extended height — perfect for homes and professional use.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20the%20Telescopic%20Ladder." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Enquire Now</a>
+        <h3 class="prod-full-name">Telescopic Ladder</h3>
+        <div class="prod-full-price">4 to 10 steps · Price depends on height</div>
+        <p class="prod-full-desc">Precision-engineered for strength, stability, and compact storage. Collapses to a fraction of its extended height. Try it at our Krishna Nagar shop before you buy.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20the%20Telescopic%20Ladder.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_ladder">Enquire Now</a>
       </div>
     </div>
 
-    <!-- Save as: images/clothstand.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/clothstand.png" alt="Cloth Stand" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'1\'/><line x1=\'12\' y1=\'3\' x2=\'12\' y2=\'21\'/><line x1=\'3\' y1=\'10\' x2=\'21\' y2=\'10\'/></svg><span>clothstand.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/clothstand-800.webp" srcset="images/clothstand-480.webp 480w, images/clothstand-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="800" height="1200" alt="Folding aluminium cloth drying stand" loading="lazy" decoding="async" style="object-position:center 38%"/>
+      </div>
       <div class="prod-full-body">
         <div class="prod-full-tag">Utility · 02</div>
-        <div class="prod-full-name">Cloth Stand</div>
-        <div class="prod-full-desc">Designed for durability and elegance in everyday utility. Rust-proof aluminum construction with smooth-rolling wheels and adjustable bars.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20the%20Cloth%20Stand." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Enquire Now</a>
+        <h3 class="prod-full-name">Cloth Stand</h3>
+        <div class="prod-full-price">₹2,999 · Aluminium</div>
+        <p class="prod-full-desc">Rust-proof aluminium drying stand with three levels, smooth-rolling wheels, and a foldable design for everyday convenience.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20the%20Cloth%20Stand%20(%E2%82%B92%2C999).%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_clothstand">Enquire Now</a>
       </div>
     </div>
 
-    <!-- Save as: images/shoerack.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/shoerack.png" alt="Shoe Rack" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'1\'/><line x1=\'3\' y1=\'9\' x2=\'21\' y2=\'9\'/><line x1=\'3\' y1=\'15\' x2=\'21\' y2=\'15\'/></svg><span>shoerack.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/shoerack-800.webp" srcset="images/shoerack-480.webp 480w, images/shoerack-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="800" height="1200" alt="Aluminium shoe rack with tip-down drawers" loading="lazy" decoding="async" style="object-position:center 45%"/>
+      </div>
       <div class="prod-full-body">
         <div class="prod-full-tag">Utility · 03</div>
-        <div class="prod-full-name">Shoe Rack</div>
-        <div class="prod-full-desc">Structured storage crafted with refined aluminum precision. Space-efficient design with flip-down drawers and a clean modern profile.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20the%20Shoe%20Rack." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Enquire Now</a>
+        <h3 class="prod-full-name">Shoe Rack</h3>
+        <div class="prod-full-price">₹2,999 · Aluminium</div>
+        <p class="prod-full-desc">Structured storage crafted with refined aluminium precision. Three flip-down drawers keep it slim behind a door.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20the%20Shoe%20Rack%20(%E2%82%B92%2C999).%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_shoerack">Enquire Now</a>
       </div>
     </div>
 
@@ -100,42 +116,54 @@
 </section>
 
 <!-- ══ INTERIOR SYSTEMS ══ -->
-<section>
-  <p class="label fade-up">Aluminum Interior Systems</p>
-  <h2 class="h2 fade-up" style="margin-top:.8rem;">Bespoke Precision-Crafted<br/>Systems for Modern Spaces</h2>
-  <div class="divider fade-up"></div>
-  <div class="products-full-grid" style="margin-top:2.5rem;">
+<section id="systems">
+  <p class="label" data-reveal="up">Aluminum Interior Systems</p>
+  <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Bespoke Precision-Crafted<br/>Systems for Modern Spaces</h2>
+  <div class="divider" data-reveal="up"></div>
+  <div class="products-full-grid" style="margin-top:2.2rem;">
 
-    <!-- Save as: images/kitchen.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/kitchen.png" alt="Modular Kitchen" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'2\' y=\'4\' width=\'20\' height=\'16\' rx=\'1\'/><line x1=\'2\' y1=\'10\' x2=\'22\' y2=\'10\'/></svg><span>kitchen.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/kitchen-800.webp" srcset="images/kitchen-480.webp 480w, images/kitchen-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="800" height="813" alt="Aluminium modular kitchen" loading="lazy" decoding="async"/>
+      </div>
       <div class="prod-full-body">
         <div class="prod-full-tag">Interior System · 04</div>
-        <div class="prod-full-name">Modular Kitchen</div>
-        <div class="prod-full-desc">Premium aluminum kitchens designed for durability, hygiene, and modern living. Termite-proof, waterproof, and built to last a lifetime — unlike wood.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20Modular%20Kitchen." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Get a Quote</a>
+        <h3 class="prod-full-name">Modular Kitchen</h3>
+        <div class="prod-full-price">Custom quote after measurement</div>
+        <p class="prod-full-desc">Premium aluminium kitchens designed for durability, hygiene, and modern living. Termite-proof, waterproof, and easy to clean.</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20Modular%20Kitchen.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" data-track="wa_click" data-source="product_kitchen">Get a Quote</a>
+          <a href="tools.html#kitchen" class="btn btn-ghost">Estimate Cost</a>
+        </div>
       </div>
     </div>
 
-    <!-- Save as: images/wardrobe.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/wadrobe.png" alt="Wardrobe" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'2\' y=\'2\' width=\'20\' height=\'20\' rx=\'1\'/><line x1=\'12\' y1=\'2\' x2=\'12\' y2=\'22\'/></svg><span>wardrobe.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/wardrobe-800.webp" srcset="images/wardrobe-480.webp 480w, images/wardrobe-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="736" height="736" alt="Aluminium wardrobe" loading="lazy" decoding="async"/>
+      </div>
       <div class="prod-full-body">
         <div class="prod-full-tag">Interior System · 05</div>
-        <div class="prod-full-name">Wardrobe</div>
-        <div class="prod-full-desc">Modern storage systems crafted in aluminium for strength, elegance, and long-term usage. Fully customisable sizing, panel finishes, and internal configurations.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20Wardrobe." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Get a Quote</a>
+        <h3 class="prod-full-name">Wardrobe</h3>
+        <div class="prod-full-price">Custom quote after measurement</div>
+        <p class="prod-full-desc">Modern storage systems crafted in aluminium for strength and longevity. Customisable sizing, panel finishes, and internal layouts.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20get%20a%20quote%20for%20a%20Wardrobe.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_wardrobe">Get a Quote</a>
       </div>
     </div>
 
-    <!-- Save as: images/partition.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/partition.png" alt="Aluminium Partition" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'2\' y=\'2\' width=\'20\' height=\'20\' rx=\'1\'/><line x1=\'8\' y1=\'2\' x2=\'8\' y2=\'22\'/><line x1=\'16\' y1=\'2\' x2=\'16\' y2=\'22\'/></svg><span>partition.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/partition-800.webp" srcset="images/partition-480.webp 480w, images/partition-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="736" height="1092" alt="Aluminium glass partition" loading="lazy" decoding="async" style="object-position:center 35%"/>
+      </div>
       <div class="prod-full-body">
         <div class="prod-full-tag">Interior System · 06</div>
-        <div class="prod-full-name">Aluminum Partition</div>
-        <div class="prod-full-desc">Sleek aluminum partition systems that define spaces while preserving openness. Ideal for homes, offices, and commercial interiors.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20get%20a%20quote%20for%20Aluminium%20Partitions." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Get a Quote</a>
+        <h3 class="prod-full-name">Aluminum Partition</h3>
+        <div class="prod-full-price">2.5 × 1.5 in · Fitted in 3–4 days</div>
+        <p class="prod-full-desc">Sleek aluminium partition systems with clear, fluted, or frosted glass. Ideal for homes, clinics, offices, and commercial spaces.</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem;">
+          <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20get%20a%20quote%20for%20an%20Aluminium%20Partition.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" data-track="wa_click" data-source="product_partition">Get a Quote</a>
+          <a href="tools.html#door" class="btn btn-ghost">Preview Finishes</a>
+        </div>
       </div>
     </div>
 
@@ -143,44 +171,47 @@
 </section>
 
 <!-- ══ BESPOKE INTERIORS ══ -->
-<section>
-  <p class="label fade-up">Design & Build</p>
-  <h2 class="h2 fade-up" style="margin-top:.8rem;">Bespoke Interior<br/>Design</h2>
-  <div class="divider fade-up"></div>
-  <p class="body fade-up" style="margin-bottom:2.5rem;">From intimate residences to large-scale commercial and hospitality spaces — we design and execute complete interior environments built around aluminum systems, precision craftsmanship, and your unique vision.</p>
+<section id="bespoke">
+  <p class="label" data-reveal="up">Design &amp; Build</p>
+  <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Bespoke Interior<br/>Design</h2>
+  <div class="divider" data-reveal="up"></div>
+  <p class="body" data-reveal="up" style="margin-bottom:2.2rem;">From residences to commercial and hospitality spaces — complete interior environments built around aluminium systems. (Images below are illustrative concept renders; see <a href="index.html#work" style="color:var(--green-lt);text-decoration:underline;">Selected Recent Work</a> for real on-site photos.)</p>
 
   <div class="products-full-grid">
 
-    <!-- Save as: images/residential-interior.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/residential-interior.jpg" alt="Residential Interior" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><path d=\'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\'/><polyline points=\'9 22 9 12 15 12 15 22\'/></svg><span>residential-interior.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/residential-interior-800.webp" srcset="images/residential-interior-480.webp 480w, images/residential-interior-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="800" height="1428" alt="Residential interior concept render" loading="lazy" decoding="async"/>
+      </div>
       <div class="prod-full-body">
-        <div class="prod-full-tag">Bespoke Interiors · 07</div>
-        <div class="prod-full-name">Residential Interior</div>
-        <div class="prod-full-desc">Complete home interiors crafted around aluminum systems — kitchens, wardrobes, partition walls, and custom storage — designed for modern families and luxury living.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20Residential%20Interior%20Design." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Get a Quote</a>
+        <div class="prod-full-tag">Concept Render · 07</div>
+        <h3 class="prod-full-name">Residential Interior</h3>
+        <p class="prod-full-desc">Complete home interiors crafted around aluminium systems — kitchens, wardrobes, partitions, and custom storage.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20Residential%20Interior%20Design.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_residential">Get a Quote</a>
       </div>
     </div>
 
-    <!-- Save as: images/commercial-interior.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/commercial-interior.jpg" alt="Commercial Interior" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><rect x=\'2\' y=\'3\' width=\'20\' height=\'18\' rx=\'1\'/><path d=\'M8 3v18M16 3v18M2 9h20M2 15h20\'/></svg><span>commercial-interior.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/commercial-interior-800.webp" srcset="images/commercial-interior-480.webp 480w, images/commercial-interior-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="736" height="981" alt="Commercial interior concept render" loading="lazy" decoding="async"/>
+      </div>
       <div class="prod-full-body">
-        <div class="prod-full-tag">Bespoke Interiors · 08</div>
-        <div class="prod-full-name">Commercial Interior</div>
-        <div class="prod-full-desc">Professional-grade office and retail interiors designed for performance and brand identity. Aluminum partitions, workstations, reception systems, and acoustic wall solutions.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20Commercial%20Interior%20Design." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Get a Quote</a>
+        <div class="prod-full-tag">Concept Render · 08</div>
+        <h3 class="prod-full-name">Commercial Interior</h3>
+        <p class="prod-full-desc">Office and retail interiors designed for clean workflow — aluminium partitions, cabins, shopfronts, and glass doors.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20Commercial%20Interior%20Design.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_commercial">Get a Quote</a>
       </div>
     </div>
 
-    <!-- Save as: images/hospitality-interior.png -->
-    <div class="prod-full-card">
-      <div class="prod-full-img"><img src="images/hospitality-interior.jpg" alt="Hospitality Interior" onerror="this.parentNode.innerHTML='<div class=\'prod-img-ph\'><svg viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'.7\'><path d=\'M18 8h1a4 4 0 010 8h-1\'/><path d=\'M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z\'/><line x1=\'6\' y1=\'1\' x2=\'6\' y2=\'4\'/><line x1=\'10\' y1=\'1\' x2=\'10\' y2=\'4\'/><line x1=\'14\' y1=\'1\' x2=\'14\' y2=\'4\'/></svg><span>hospitality-interior.png</span></div>'"/></div>
+    <div class="prod-full-card" data-reveal="up">
+      <div class="prod-full-img">
+        <img src="images/hospitality-interior-800.webp" srcset="images/hospitality-interior-480.webp 480w, images/hospitality-interior-800.webp 800w" sizes="(max-width:760px) 100vw, 230px" width="576" height="768" alt="Hospitality interior concept render" loading="lazy" decoding="async"/>
+      </div>
       <div class="prod-full-body">
-        <div class="prod-full-tag">Bespoke Interiors · 09</div>
-        <div class="prod-full-name">Hospitality Interior</div>
-        <div class="prod-full-desc">Tailored interior environments for hotels, restaurants, and hospitality venues. Premium aluminum finishes, custom millwork, and statement design elements built for lasting impressions.</div>
-        <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20Hospitality%20Interior%20Design." target="_blank" class="btn btn-solid" style="margin-top:1.8rem;">Get a Quote</a>
+        <div class="prod-full-tag">Concept Render · 09</div>
+        <h3 class="prod-full-name">Hospitality Interior</h3>
+        <p class="prod-full-desc">Tailored interior environments for cafes, restaurants, and hospitality venues with durable aluminium finishes.</p>
+        <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20Hospitality%20Interior%20Design.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:1.5rem;align-self:flex-start;" data-track="wa_click" data-source="product_hospitality">Get a Quote</a>
       </div>
     </div>
 
@@ -191,28 +222,35 @@
 <section class="vision">
   <div class="vision-inner">
     <div>
-      <p class="label fade-up">Custom Orders Welcome</p>
-      <h2 class="h2 fade-up" style="margin-top:.8rem;">Need Something<br/>Bespoke?</h2>
-      <div class="divider fade-up"></div>
-      <p class="body fade-up">All our interior systems are fully custom-built to your dimensions and specifications. Get in touch and we'll design a solution for your space.</p>
-      <a href="https://wa.me/917428096601?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20discuss%20a%20custom%20order." target="_blank" class="btn btn-solid fade-up" style="margin-top:2rem;">Talk to Us on WhatsApp</a>
+      <p class="label" data-reveal="up">Custom Orders Welcome</p>
+      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Need Something<br/>Bespoke?</h2>
+      <div class="divider" data-reveal="up"></div>
+      <p class="body" data-reveal="up">Send a photo and rough sizes on WhatsApp (+91 93124 38306) and we’ll reply with a first rate. GST invoice available.</p>
+      <a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20discuss%20a%20custom%20order.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="btn btn-solid" data-reveal="up" style="margin-top:1.8rem;" data-track="wa_click" data-source="products_cta">Talk to Us on WhatsApp</a>
     </div>
-    <blockquote class="vision-quote fade-up">Rooted in craftsmanship and driven by modern aesthetics.</blockquote>
+    <blockquote class="vision-quote" data-reveal="up">Rooted in craftsmanship and driven by modern aesthetics.</blockquote>
   </div>
 </section>
 
 </main>
+
+<a href="https://wa.me/919312438306?text=Hi%20AKSHAYGUNA!%20I%27d%20like%20to%20enquire%20about%20your%20products.%20(via%20akshayguna.in)" target="_blank" rel="noopener" class="wa-fab" id="waFab" aria-label="Chat on WhatsApp" data-track="wa_click" data-source="products_fab">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.124.554 4.118 1.523 5.847L.057 23.882l6.198-1.626A11.935 11.935 0 0012 24c6.626 0 12-5.373 12-12S18.626 0 12 0zm0 21.818a9.806 9.806 0 01-4.997-1.368l-.358-.214-3.68.965.981-3.595-.233-.369A9.821 9.821 0 012.18 12C2.18 6.57 6.571 2.18 12 2.18S21.82 6.57 21.82 12c0 5.43-4.391 9.818-9.82 9.818z"/></svg>
+</a>
 
 <footer>
   <div class="footer-brand">AKSHAYGUNA™ · by Shiv Shakti</div>
   <div class="footer-links">
     <a href="index.html">Home</a>
     <a href="products.html">Products</a>
+    <a href="tools.html">Tools</a>
     <a href="contact.html">Contact</a>
+    <a href="assets/AKSHAYGUNA-Product-Catalogue-2026.pdf" download>Catalogue</a>
   </div>
   <div class="footer-copy">© 2026 AKSHAYGUNA™. A Brand of Shiv Shakti. All Rights Reserved.</div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/config.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>
