@@ -1,0 +1,15 @@
+{
+  "name": "AKSHAYGUNA™ by Shiv Shakti",
+  "short_name": "AKSHAYGUNA™",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e9e1d3",
+  "theme_color": "#2f5a26",
+  "icons": [
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
