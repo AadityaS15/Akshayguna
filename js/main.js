@@ -13,6 +13,31 @@
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 0 ── Light / Dark Theme Toggle (Light is default; persists in localStorage) */
+  const applyTheme = (theme) => {
+    const isDark = theme === 'dark';
+    if (isDark) document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#080a08' : '#f3eee5');
+    document.querySelectorAll('.theme-toggle').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  };
+
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('akg.theme') === 'dark' ? 'dark' : 'light'; } catch {}
+  applyTheme(savedTheme);
+
+  document.querySelectorAll('.theme-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('akg.theme', next); } catch {}
+    });
+  });
+
   /* 1 ── Nav shrink + scroll progress line */
   const nav = document.getElementById('navbar');
   const progress = document.getElementById('scrollProgress');

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#080a08"/>
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="theme-color" content="#f3eee5"/>
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('akg.theme')==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
   <title>Aluminium Modular Kitchens, Wardrobes &amp; Partitions in Delhi | AKSHAYGUNA™</title>
   <meta name="description" content="AKSHAYGUNA™ by Shiv Shakti — Aluminium modular kitchens, wardrobes, fluted glass partitions, telescopic ladders, cloth stands &amp; shoe racks in Krishna Nagar, East Delhi. WhatsApp +91 93124 38306."/>
   <link rel="canonical" href="https://akshayguna.in/"/>
@@ -97,9 +97,17 @@
     <li><a href="contact.html">Contact</a></li>
     <li><a href="assets/AKSHAYGUNA-Product-Catalogue-2026.pdf" download class="nav-cta" data-track="catalogue_download" data-source="nav">Download Catalogue</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-right">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span class="toggle-label-dark">Dark</span>
+      <span class="toggle-label-light">Light</span>
+    </button>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <div class="mobile-nav" id="mobileNav" aria-hidden="true">
