@@ -50,7 +50,7 @@
     if (progress) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const pct = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      progress.style.transform = `scaleX(${pct})`;
+      progress.style.transform = `scaleY(${pct})`;
     }
 
     const fab = document.getElementById('waFab');
@@ -190,6 +190,36 @@
         if (rect.top < window.innerHeight * 1.15) finishReveal(el);
       });
     }, 2000);
+  }
+
+  /* 3b ── Signature Hero "The Extrusion" animation (plays once only) */
+  const ext = document.getElementById('heroExtrusion');
+  if (ext) {
+    if (prefersReduced || window.matchMedia('(max-width: 960px)').matches) {
+      ext.classList.add('is-done');
+    } else {
+      window.setTimeout(() => ext.classList.add('is-playing'), 550);
+      window.setTimeout(() => {
+        ext.classList.remove('is-playing');
+        ext.classList.add('is-done');
+      }, 3300);
+    }
+  }
+
+  /* 3c ── "Lights-on" reveal for product & work imagery (once only) */
+  const imgBoxes = Array.from(document.querySelectorAll('.prod-img, .prod-full-img, .work-img'));
+  if (!prefersReduced && 'IntersectionObserver' in window && imgBoxes.length) {
+    imgBoxes.forEach((b) => b.classList.add('lights-on'));
+    const lio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const box = entry.target;
+        box.classList.add('is-lit');
+        lio.unobserve(box);
+        window.setTimeout(() => box.classList.remove('lights-on', 'is-lit'), 950);
+      });
+    }, { threshold: 0.12 });
+    imgBoxes.forEach((b) => lio.observe(b));
   }
 
   /* 4 ── Enquiry v2 Form (chips + name/area/note -> prefilled WhatsApp message) */
