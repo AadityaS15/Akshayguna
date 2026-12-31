@@ -192,17 +192,116 @@
     }, 2000);
   }
 
-  /* 3b ── Signature Hero "The Extrusion" animation (plays once only) */
+  /* 3b ── Signature Hero Blueprint Cycle: Kitchen → Ladder → Wardrobe → Partition */
   const ext = document.getElementById('heroExtrusion');
   if (ext) {
-    if (prefersReduced || window.matchMedia('(max-width: 960px)').matches) {
-      ext.classList.add('is-done');
-    } else {
-      window.setTimeout(() => ext.classList.add('is-playing'), 550);
+    const frame = ext.querySelector('.extrusion-frame');
+    const stages = Array.from(ext.querySelectorAll('.bp-stage'));
+    const dots = Array.from(ext.querySelectorAll('.bp-dot'));
+    const idxEl = document.getElementById('bpIndex');
+    const titleEl = document.getElementById('bpTitle');
+    const specEl = document.getElementById('bpSpec');
+
+    // Measure exact stroke length per SVG path/circle so every line draws at perfect speed
+    stages.forEach((stage) => {
+      stage.querySelectorAll('path, circle').forEach((shape, i) => {
+        try {
+          const len = Math.ceil(shape.getTotalLength());
+          shape.style.setProperty('--len', String(len));
+          shape.style.transitionDelay = `${Math.min(i * 42, 420)}ms`;
+        } catch {}
+      });
+    });
+
+    let current = 0;
+    let timer = null;
+    let transitioning = false;
+
+    const setMeta = (i) => {
+      const s = stages[i];
+      if (!s) return;
+      if (idxEl) idxEl.textContent = `0${i + 1} / 0${stages.length}`;
+      if (titleEl) titleEl.textContent = s.dataset.label || '';
+      if (specEl) specEl.textContent = s.dataset.spec || '';
+      dots.forEach((d, di) => {
+        const active = di === i;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    const triggerSweep = () => {
+      if (!frame || prefersReduced) return;
+      frame.classList.remove('is-sweeping');
+      void frame.offsetWidth; // restart single pass cleanly
+      frame.classList.add('is-sweeping');
+    };
+
+    const drawStage = (i) => {
+      stages.forEach((s, si) => {
+        if (si !== i) s.classList.remove('is-active', 'is-drawn', 'is-retracting');
+      });
+      const s = stages[i];
+      if (!s) return;
+      setMeta(i);
+      s.classList.add('is-active');
+      if (prefersReduced) {
+        s.classList.add('is-drawn');
+        return;
+      }
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          s.classList.add('is-drawn');
+          window.setTimeout(triggerSweep, 750);
+        });
+      });
+    };
+
+    const goTo = (nextIdx) => {
+      if (transitioning || nextIdx === current) return;
+      if (timer) clearTimeout(timer);
+      const prev = stages[current];
+      current = nextIdx;
+
+      if (prefersReduced) {
+        drawStage(current);
+        return;
+      }
+
+      transitioning = true;
+      prev.classList.remove('is-drawn');
+      prev.classList.add('is-retracting');
       window.setTimeout(() => {
-        ext.classList.remove('is-playing');
-        ext.classList.add('is-done');
-      }, 3300);
+        prev.classList.remove('is-active', 'is-retracting');
+        drawStage(current);
+        transitioning = false;
+        scheduleNext();
+      }, 480);
+    };
+
+    const scheduleNext = () => {
+      if (prefersReduced) return;
+      if (timer) clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        goTo((current + 1) % stages.length);
+      }, 3600);
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const target = parseInt(dot.dataset.goto || '0', 10);
+        goTo(target);
+      });
+    });
+
+    // Kick off first draw right after hero headline settles
+    if (prefersReduced) {
+      drawStage(0);
+    } else {
+      window.setTimeout(() => {
+        drawStage(0);
+        scheduleNext();
+      }, 350);
     }
   }
 
@@ -398,4 +497,24 @@
       }
     });
   });
+  /* 11 ── Tactile Material Finish Swatch Board */
+  const swatchPills = document.querySelectorAll('.swatch-pill');
+  const swatchSample = document.getElementById('swatchSample');
+  const swatchName = document.getElementById('swatchName');
+  const swatchNote = document.getElementById('swatchNote');
+  if (swatchPills.length && swatchSample) {
+    swatchPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        swatchPills.forEach((p) => {
+          p.classList.remove('is-active');
+          p.setAttribute('aria-selected', 'false');
+        });
+        pill.classList.add('is-active');
+        pill.setAttribute('aria-selected', 'true');
+        swatchSample.style.setProperty('--sw', pill.dataset.color || '#3a3d3b');
+        if (swatchName) swatchName.textContent = pill.dataset.name || '';
+        if (swatchNote) swatchNote.textContent = pill.dataset.note || '';
+      });
+    });
+  }
 })();

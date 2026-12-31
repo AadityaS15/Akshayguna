@@ -120,80 +120,245 @@
 
 <main id="main-content">
 
-<!-- ══ HERO (FROZEN) ══ -->
+<!-- ══ EXHIBITION HERO ══ -->
 <section class="hero" style="border:none">
-  <div class="hero-bg"></div>
-  <div class="hero-lines"><span></span><span></span><span></span></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+
   <div class="hero-content">
-    <p class="hero-eyebrow">Exceptional Design for Exceptional Living.</p>
+    <p class="hero-eyebrow">AKSHAYGUNA™ · by Shiv Shakti · East Delhi</p>
     <h1>Engineered<br/><em>Elegance.</em></h1>
     <p class="hero-sub">
-      Precision-Crafted Products &nbsp;|&nbsp; Bespoke Interior Systems<br/>
-      Built for Longevity and Modern Living
+      One material. Two worlds.<br/>
+      Architectural Interiors &nbsp;·&nbsp; Everyday Utility Aluminium
     </p>
     <div class="hero-btns">
-      <a href="products.html" class="btn btn-solid">Explore Products</a>
-      <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
+      <a href="products.html" class="btn btn-solid">Explore the Collection</a>
+      <a href="tools.html#door" class="btn btn-ghost">Try Interactive Tools →</a>
+    </div>
+    <div class="hero-coords" aria-hidden="true">
+      <span>22A East Azad Nagar</span>
+      <span>·</span>
+      <span>Krishna Nagar, Delhi 110051</span>
+      <span>·</span>
+      <a href="tel:+919312438306">+91 93124 38306</a>
     </div>
   </div>
-  <!-- Signature Home Animation: "The Extrusion" — architectural aluminium window/partition profile cross-section -->
-  <div class="hero-extrusion" id="heroExtrusion" aria-hidden="true">
+
+  <!-- Signature Home Animation: Continuous architectural line drawing Kitchen → Ladder → Wardrobe → Partition -->
+  <div class="hero-extrusion" id="heroExtrusion" aria-label="Animated architectural blueprint cycling through Modular Kitchen, Telescopic Ladder, Wardrobe, and Fluted Partition">
     <div class="extrusion-frame">
-      <svg class="extrusion-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
-        <!-- Dimension guide hairlines -->
-        <path class="ext-dim" d="M64 46 H274 M64 40 V52 M274 40 V52"/>
-        <text class="ext-label" x="169" y="34" text-anchor="middle">2.5 in</text>
-        <path class="ext-dim" d="M306 78 V286 M300 78 H312 M300 286 H312"/>
-        <text class="ext-label" x="320" y="186" writing-mode="tb" text-anchor="middle">1.5 in</text>
+      <span class="bp-corner tl" aria-hidden="true"></span>
+      <span class="bp-corner tr" aria-hidden="true"></span>
+      <span class="bp-corner bl" aria-hidden="true"></span>
+      <span class="bp-corner br" aria-hidden="true"></span>
 
-        <!-- Outer extruded aluminium profile box -->
-        <path class="ext-line" d="M64 78 H274 V134 H238 V230 H274 V286 H64 V78 Z"/>
-        <!-- Inner structural reinforcement chambers -->
-        <path class="ext-line" d="M84 98 H156 V266 H84 Z"/>
-        <path class="ext-line" d="M174 98 H254 V120 H218 V244 H254 V266 H174 Z"/>
-        <!-- Centre horizontal thermal web -->
-        <path class="ext-line" d="M84 182 H156"/>
-        <!-- Screw-port boss circles -->
-        <circle class="ext-line" cx="120" cy="140" r="11"/>
-        <circle class="ext-line" cx="120" cy="224" r="11"/>
+      <div class="bp-top-bar" aria-hidden="true">
+        <span class="bp-index" id="bpIndex">01 / 04</span>
+        <span class="bp-title" id="bpTitle">Modular Kitchen</span>
+      </div>
 
-        <!-- Glazing channel & glass pane slot (brand green accent) -->
-        <rect class="ext-glass" x="234" y="138" width="64" height="88" rx="2"/>
-        <path class="ext-accent" d="M218 134 H274 V152 H256 V212 H274 V230 H218"/>
-        <!-- Glazing bead lips -->
-        <path class="ext-accent" d="M234 152 V212 M250 152 V212"/>
+      <svg class="extrusion-svg" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural line drawing">
+        <g class="bp-grid" aria-hidden="true">
+          <line x1="36" y1="80" x2="324" y2="80"/>
+          <line x1="36" y1="152" x2="324" y2="152"/>
+          <line x1="36" y1="224" x2="324" y2="224"/>
+          <line x1="108" y1="36" x2="108" y2="296"/>
+          <line x1="180" y1="36" x2="180" y2="296"/>
+          <line x1="252" y1="36" x2="252" y2="296"/>
+        </g>
 
-        <!-- Architectural drip-lip & corner chamfer -->
-        <path class="ext-line" d="M64 286 L50 302 H88 L98 286"/>
-        <path class="ext-dim" d="M40 322 H298"/>
-        <text class="ext-label" x="169" y="344" text-anchor="middle">6063 · EXTRUDED PROFILE</text>
+        <path class="bp-baseline" d="M32 288 H328"/>
+
+        <!-- 01 · MODULAR KITCHEN -->
+        <g class="bp-stage is-active" data-stage="0" data-label="Modular Kitchen" data-spec="Waterproof · Termite-Proof">
+          <path class="bp-line" d="M48 288 V188 H312 V288"/>
+          <path class="bp-accent" d="M42 184 H318 V192 H42 Z"/>
+          <path class="bp-line" d="M114 192 V288 M180 192 V288 M246 192 V288"/>
+          <path class="bp-thin" d="M114 222 H180 M114 252 H180 M58 206 H104 M256 206 H302"/>
+          <path class="bp-accent" d="M262 184 V166 Q262 154 274 154 Q282 154 282 164"/>
+          <path class="bp-line" d="M126 184 H168"/>
+          <path class="bp-line" d="M118 122 H176 L158 96 V50 H136 V96 Z"/>
+          <path class="bp-line" d="M48 56 H118 V126 H48 Z M83 56 V126"/>
+          <path class="bp-line" d="M176 56 H312 V126 H176 Z M244 56 V126"/>
+          <path class="bp-thin" d="M280 56 V126 M210 56 V126"/>
+        </g>
+
+        <!-- 02 · TELESCOPIC LADDER -->
+        <g class="bp-stage" data-stage="1" data-label="Telescopic Ladder" data-spec="4 – 10 Steps · Aluminium">
+          <path class="bp-line" d="M112 288 L156 54 H204 L248 288"/>
+          <path class="bp-thin" d="M180 78 L286 288 M142 152 L222 152"/>
+          <path class="bp-accent" d="M119 254 H241"/>
+          <path class="bp-accent" d="M126 220 H234"/>
+          <path class="bp-accent" d="M133 186 H227"/>
+          <path class="bp-accent" d="M140 152 H220"/>
+          <path class="bp-accent" d="M146 118 H214"/>
+          <path class="bp-accent" d="M152 86 H208"/>
+          <path class="bp-line" d="M148 54 H212 V66 H148 Z"/>
+          <path class="bp-line" d="M104 288 H120 M240 288 H256 M278 288 H294"/>
+          <circle class="bp-thin" cx="126" cy="220" r="4"/>
+          <circle class="bp-thin" cx="234" cy="220" r="4"/>
+          <circle class="bp-thin" cx="140" cy="152" r="4"/>
+          <circle class="bp-thin" cx="220" cy="152" r="4"/>
+        </g>
+
+        <!-- 03 · WARDROBE -->
+        <g class="bp-stage" data-stage="2" data-label="Wardrobe" data-spec="Custom Sliding · Moisture-Proof">
+          <path class="bp-line" d="M72 288 V46 H288 V288 Z"/>
+          <path class="bp-line" d="M72 96 H288"/>
+          <path class="bp-line" d="M180 96 V288"/>
+          <path class="bp-thin" d="M144 46 V96 M216 46 V96"/>
+          <path class="bp-accent" d="M168 128 V246 M192 128 V246"/>
+          <path class="bp-thin" d="M84 148 H158 M84 188 H158 M84 228 H158"/>
+          <path class="bp-thin" d="M202 124 H276 M228 124 V142 Q239 152 250 142 V124"/>
+          <path class="bp-accent" d="M72 276 H288"/>
+        </g>
+
+        <!-- 04 · FLUTED GLASS PARTITION -->
+        <g class="bp-stage" data-stage="3" data-label="Fluted Partition" data-spec="2.5 × 1.5 in · 3–4 Days">
+          <path class="bp-line" d="M62 288 V48 H298 V288 Z"/>
+          <path class="bp-line" d="M180 48 V288"/>
+          <path class="bp-line" d="M62 200 H298"/>
+          <path class="bp-accent bp-flutes" d="M78 58 V190 M94 58 V190 M110 58 V190 M126 58 V190 M142 58 V190 M158 58 V190"/>
+          <path class="bp-accent bp-flutes" d="M196 58 V190 M212 58 V190 M228 58 V190 M244 58 V190 M260 58 V190 M276 58 V190"/>
+          <path class="bp-thin" d="M86 210 V278 M112 210 V278 M138 210 V278 M164 210 V278"/>
+          <path class="bp-thin" d="M206 210 V278 M232 210 V278 M258 210 V278 M284 210 V278"/>
+          <path class="bp-accent" d="M168 176 V224"/>
+        </g>
       </svg>
-      <div class="extrusion-sweep"></div>
+
+      <div class="extrusion-sweep" aria-hidden="true"></div>
+
+      <div class="bp-bottom-bar">
+        <span class="bp-spec" id="bpSpec">Waterproof · Termite-Proof</span>
+        <div class="bp-dots" role="tablist" aria-label="Select blueprint drawing">
+          <button type="button" class="bp-dot is-active" data-goto="0" role="tab" aria-selected="true" aria-label="Modular Kitchen"></button>
+          <button type="button" class="bp-dot" data-goto="1" role="tab" aria-selected="false" aria-label="Telescopic Ladder"></button>
+          <button type="button" class="bp-dot" data-goto="2" role="tab" aria-selected="false" aria-label="Wardrobe"></button>
+          <button type="button" class="bp-dot" data-goto="3" role="tab" aria-selected="false" aria-label="Fluted Partition"></button>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="scroll-hint">
-    <div class="scroll-hint-bar"></div>
-    Scroll to explore
   </div>
 </section>
 
-<!-- ══ ABOUT ══ -->
-<section id="about">
-  <div class="about-grid">
+<!-- ══ ARCHITECTURAL SPEC INDEX (static, razor-sharp) ══ -->
+<div class="spec-strip" aria-label="Material and workshop specifications">
+  <div class="spec-cell"><span class="spec-k">Material</span><span class="spec-v">Aluminium &amp; Glass</span></div>
+  <div class="spec-cell"><span class="spec-k">Partition Section</span><span class="spec-v">2.5 × 1.5 in</span></div>
+  <div class="spec-cell"><span class="spec-k">Typical Fitting</span><span class="spec-v">3 – 4 Days</span></div>
+  <div class="spec-cell"><span class="spec-k">Milestones</span><span class="spec-v">50 / 35 / 15 %</span></div>
+  <div class="spec-cell"><span class="spec-k">Billing</span><span class="spec-v">GST Invoice</span></div>
+</div>
+
+<!-- ══ TWO CONNECTED WORLDS ══ -->
+<section class="worlds-section" id="about">
+  <div class="worlds-intro" data-reveal="up">
+    <p class="label">Who We Are · Built on Shiv Shakti</p>
+    <h2 class="h2" style="margin-top:.8rem;">One material.<br/>Two disciplined worlds.</h2>
+    <p class="body" style="margin-top:.9rem;">AKSHAYGUNA™ by Shiv Shakti fabricates aluminium in Krishna Nagar, East Delhi — turning raw sections into calm, lasting spaces and honest everyday objects.</p>
+  </div>
+  <div class="worlds-grid">
+    <a href="products.html#systems" class="world-panel" data-reveal="up">
+      <div class="world-num">Division I</div>
+      <h3 class="world-title">Architectural<br/><em>&amp; Bespoke Systems</em></h3>
+      <p class="world-desc">Modular kitchens, wardrobes, fluted &amp; frosted glass partitions, doors, windows, glazing, ACP &amp; UPVC work, and commercial shopfronts made to your measurements.</p>
+      <span class="world-link">Explore Systems →</span>
+    </a>
+    <a href="products.html#utility" class="world-panel" data-reveal="up">
+      <div class="world-num">Division II</div>
+      <h3 class="world-title">Everyday<br/><em>Utility Aluminium</em></h3>
+      <p class="world-desc">Ready-to-use telescopic ladders (4–10 steps), folding cloth drying stands (₹2,999), and slim flap-drawer shoe racks (₹2,999) — in stock at our Krishna Nagar shop.</p>
+      <span class="world-link">Browse Utility →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ══ EXHIBITION MONOGRAPH — REAL ON-SITE WORK ══ -->
+<section id="work">
+  <div class="prod-header">
     <div>
-      <p class="label" data-reveal="up">Who We Are</p>
-      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Rooted in craftsmanship,<br/>driven by modern<br/>aesthetics.</h2>
-      <div class="divider" data-reveal="up"></div>
-      <p class="body" data-reveal="up">AKSHAYGUNA™ is a premium aluminum solutions brand built on the legacy of Shiv Shakti in East Delhi. We design and manufacture custom aluminum interiors made to your measurements — system windows, partitions, glazing, modular kitchens, and wardrobes — alongside everyday ladders, cloth stands, and shoe racks.</p>
-      <a href="products.html" class="btn btn-solid" data-reveal="up" style="margin-top:1.8rem;">View All Products</a>
+      <p class="label" data-reveal="up">On Site · Selected Archive</p>
+      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Built &amp; Photographed<br/>on Site</h2>
+      <p class="body" data-reveal="up" style="margin-top:.7rem;">Actual installations fabricated and fitted by our team — zero stock renders.</p>
     </div>
-    <div class="about-right" data-reveal="up">
-      <div class="stat"><div class="stat-num">6+</div><div class="stat-label">Product &amp; System Categories</div></div>
-      <div class="stat"><div class="stat-num">3–4d</div><div class="stat-label">Typical Partition Installation</div></div>
-      <div class="stat"><div class="stat-num" style="font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:0">Delhi</div><div class="stat-label">Krishna Nagar, East Delhi</div></div>
-      <div class="addr-block">
-        <strong>Our Address</strong>
-        22A, East Azad Nagar,<br/>Krishna Nagar, Delhi – 110051
+    <a href="https://www.instagram.com/akshayguna.in/" target="_blank" rel="noopener" class="btn btn-ghost" data-reveal="up">More on Instagram ↗</a>
+  </div>
+
+  <div class="exhibit-grid">
+    <!-- Hero Plate 01 (tall feature) -->
+    <button type="button" class="work-card exhibit-hero" data-reveal="up" data-lightbox="images/work-fluted-partition-1200.webp" data-alt="Fluted glass partition with champagne aluminium frame" data-caption="Plate 01 · Home interior · Fluted glass partition in champagne/gold aluminium frame">
+      <div class="work-img">
+        <img src="images/work-fluted-partition-800.webp" srcset="images/work-fluted-partition-480.webp 480w, images/work-fluted-partition-800.webp 800w" sizes="(max-width:960px) 100vw, 55vw" width="800" height="1067" alt="Fluted glass partition in champagne aluminium frame" loading="lazy" decoding="async"/>
+      </div>
+      <div class="work-cap">
+        <div class="work-cap-tag">Plate 01 · Home · Partition</div>
+        <div class="work-cap-title">Fluted Glass Partition</div>
+      </div>
+    </button>
+
+    <!-- Right stacked plates -->
+    <div class="exhibit-stack">
+      <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-clinic-cabins-1200.webp" data-alt="Clinic corridor with frosted glass aluminium cabins" data-caption="Plate 02 · Clinic · Frosted glass consultant cabins fabricated in workshop and fitted on site">
+        <div class="work-img">
+          <img src="images/work-clinic-cabins-800.webp" srcset="images/work-clinic-cabins-480.webp 480w, images/work-clinic-cabins-800.webp 800w" sizes="(max-width:960px) 100vw, 45vw" width="800" height="1067" alt="Clinic corridor with frosted glass aluminium cabins" loading="lazy" decoding="async"/>
+        </div>
+        <div class="work-cap">
+          <div class="work-cap-tag">Plate 02 · Clinic · Cabins</div>
+          <div class="work-cap-title">Frosted Glass Cabins</div>
+        </div>
+      </button>
+
+      <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-shopfront-1200.webp" data-alt="Black aluminium and glass shopfront doors in Krishna Nagar" data-caption="Plate 03 · Commercial · Black aluminium &amp; toughened glass shopfront doors in Krishna Nagar">
+        <div class="work-img">
+          <img src="images/work-shopfront-800.webp" srcset="images/work-shopfront-480.webp 480w, images/work-shopfront-800.webp 800w" sizes="(max-width:960px) 100vw, 45vw" width="800" height="1067" alt="Black aluminium and glass shopfront doors" loading="lazy" decoding="async"/>
+        </div>
+        <div class="work-cap">
+          <div class="work-cap-tag">Plate 03 · Showroom · Front</div>
+          <div class="work-cap-title">Black Glass Shopfront</div>
+        </div>
+      </button>
+
+      <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-wall-panel-1200.webp" data-alt="Fluted wall panelling, false ceiling and marble accent wall" data-caption="Plate 04 · Interior · Fluted wall panelling with marble accent wall and ceiling">
+        <div class="work-img">
+          <img src="images/work-wall-panel-800.webp" srcset="images/work-wall-panel-480.webp 480w, images/work-wall-panel-800.webp 800w" sizes="(max-width:960px) 100vw, 45vw" width="800" height="1067" alt="Fluted wall panelling with marble accent wall" loading="lazy" decoding="async"/>
+        </div>
+        <div class="work-cap">
+          <div class="work-cap-tag">Plate 04 · Interior · Panelling</div>
+          <div class="work-cap-title">Wall Panels &amp; Ceiling</div>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TACTILE MATERIAL FINISH BOARD ══ -->
+<section class="swatch-section" id="materials">
+  <div class="swatch-layout">
+    <div>
+      <p class="label" data-reveal="up">Material Library</p>
+      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Finishes that age<br/>with quiet precision.</h2>
+      <div class="divider" data-reveal="up"></div>
+      <p class="body" data-reveal="up">Tap a finish below to preview how it shifts the tone — then test it on a full door with clear, fluted, or frosted glass inside our visualizer.</p>
+      <div class="swatch-pills" role="tablist" aria-label="Aluminium frame finishes">
+        <button type="button" class="swatch-pill is-active" data-swatch="charcoal" data-color="#3a3d3b" data-name="Charcoal" data-note="Sharp architectural grid around glass — modern offices and homes." role="tab" aria-selected="true"><i style="background:#3a3d3b"></i>Charcoal</button>
+        <button type="button" class="swatch-pill" data-swatch="champagne" data-color="#c6aa73" data-name="Champagne" data-note="Warm metallic glow that shifts softly from noon into evening light." role="tab" aria-selected="false"><i style="background:#c6aa73"></i>Champagne</button>
+        <button type="button" class="swatch-pill" data-swatch="bronze" data-color="#6a4730" data-name="Bronze" data-note="Deep earthy tone that pairs naturally with dark wood doors and furniture." role="tab" aria-selected="false"><i style="background:#6a4730"></i>Bronze</button>
+        <button type="button" class="swatch-pill" data-swatch="white" data-color="#f5f2ea" data-name="White" data-note="Blends cleanly into walls to keep compact rooms feeling open." role="tab" aria-selected="false"><i style="background:#f5f2ea;border:1px solid #b5a790"></i>White</button>
+        <button type="button" class="swatch-pill" data-swatch="wood" data-color="#b07a4b" data-name="Wood Look" data-note="Aluminium strength with a warm wood-grain finish — zero termites." role="tab" aria-selected="false"><i style="background:#b07a4b"></i>Wood Look</button>
+      </div>
+    </div>
+    <div class="swatch-stage" id="swatchStage" data-reveal="up">
+      <div class="swatch-sample" id="swatchSample" style="--sw:#3a3d3b">
+        <div class="swatch-mullion"></div>
+        <div class="swatch-glass"></div>
+      </div>
+      <div class="swatch-meta">
+        <div>
+          <div class="swatch-name" id="swatchName">Charcoal</div>
+          <p class="swatch-note" id="swatchNote">Sharp architectural grid around glass — modern offices and homes.</p>
+        </div>
+        <a href="tools.html#door" class="btn btn-solid">Preview on Door →</a>
       </div>
     </div>
   </div>
@@ -236,7 +401,7 @@
   <div class="prod-header">
     <div>
       <p class="label" data-reveal="up">What We Make</p>
-      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Professional Grade<br/>Aluminum Products</h2>
+      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">The Collection</h2>
     </div>
     <a href="products.html" class="btn btn-ghost" data-reveal="up">View All →</a>
   </div>
@@ -341,59 +506,6 @@
       <p class="tool-desc">See how we build dust-free frosted glass cabins and partitions with GST billing.</p>
       <span class="tool-cta">Explore Guide →</span>
     </a>
-  </div>
-</section>
-
-<!-- ══ OUR WORK — Curated Real Site Photos ══ -->
-<section id="work">
-  <div class="prod-header">
-    <div>
-      <p class="label" data-reveal="up">On Site</p>
-      <h2 class="h2" data-reveal="up" style="margin-top:.8rem;">Selected Recent Work</h2>
-      <p class="body" data-reveal="up" style="margin-top:.7rem;">Real aluminium and glass installations completed by our team — no stock renders.</p>
-    </div>
-    <a href="https://www.instagram.com/akshayguna.in/" target="_blank" rel="noopener" class="btn btn-ghost" data-reveal="up">More on Instagram ↗</a>
-  </div>
-  <div class="work-grid">
-    <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-fluted-partition-1200.webp" data-alt="Fluted glass partition with champagne aluminium frame" data-caption="Home interior · Fluted glass partition in champagne/gold aluminium frame">
-      <div class="work-img">
-        <img src="images/work-fluted-partition-800.webp" srcset="images/work-fluted-partition-480.webp 480w, images/work-fluted-partition-800.webp 800w" sizes="(max-width:760px) 100vw, (max-width:960px) 50vw, 25vw" width="800" height="1067" alt="Fluted glass partition in champagne aluminium frame" loading="lazy" decoding="async"/>
-      </div>
-      <div class="work-cap">
-        <div class="work-cap-tag">Home · Partition</div>
-        <div class="work-cap-title">Fluted Glass Partition</div>
-      </div>
-    </button>
-
-    <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-clinic-cabins-1200.webp" data-alt="Clinic corridor with frosted glass aluminium cabins" data-caption="Clinic · Frosted glass consultant cabins fabricated in workshop and fitted on site">
-      <div class="work-img">
-        <img src="images/work-clinic-cabins-800.webp" srcset="images/work-clinic-cabins-480.webp 480w, images/work-clinic-cabins-800.webp 800w" sizes="(max-width:760px) 100vw, (max-width:960px) 50vw, 25vw" width="800" height="1067" alt="Clinic corridor with frosted glass aluminium cabins" loading="lazy" decoding="async"/>
-      </div>
-      <div class="work-cap">
-        <div class="work-cap-tag">Clinic · Cabins</div>
-        <div class="work-cap-title">Frosted Glass Cabins</div>
-      </div>
-    </button>
-
-    <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-shopfront-1200.webp" data-alt="Black aluminium and glass shopfront doors in Krishna Nagar" data-caption="Commercial · Black aluminium &amp; toughened glass shopfront doors in Krishna Nagar">
-      <div class="work-img">
-        <img src="images/work-shopfront-800.webp" srcset="images/work-shopfront-480.webp 480w, images/work-shopfront-800.webp 800w" sizes="(max-width:760px) 100vw, (max-width:960px) 50vw, 25vw" width="800" height="1067" alt="Black aluminium and glass shopfront doors" loading="lazy" decoding="async"/>
-      </div>
-      <div class="work-cap">
-        <div class="work-cap-tag">Showroom · Front</div>
-        <div class="work-cap-title">Black Glass Shopfront</div>
-      </div>
-    </button>
-
-    <button type="button" class="work-card" data-reveal="up" data-lightbox="images/work-wall-panel-1200.webp" data-alt="Fluted wall panelling, false ceiling and marble accent wall" data-caption="Interior · Fluted wall panelling with marble accent wall and ceiling">
-      <div class="work-img">
-        <img src="images/work-wall-panel-800.webp" srcset="images/work-wall-panel-480.webp 480w, images/work-wall-panel-800.webp 800w" sizes="(max-width:760px) 100vw, (max-width:960px) 50vw, 25vw" width="800" height="1067" alt="Fluted wall panelling with marble accent wall" loading="lazy" decoding="async"/>
-      </div>
-      <div class="work-cap">
-        <div class="work-cap-tag">Interior · Panelling</div>
-        <div class="work-cap-title">Wall Panels &amp; Ceiling</div>
-      </div>
-    </button>
   </div>
 </section>
 
