@@ -12,40 +12,40 @@
 :root {
   color-scheme: light;
 
-  /* Colour palette — warm creamy linen (lighter cream take on #c6bdae) */
-  --bg:        #f3eee5;
-  --bg2:       #e9e1d3;
-  --bg3:       #faf7f1;
-  --bg4:       #e0d6c5;
+  /* Colour palette — warm creamy sand matching the enquiry box */
+  --bg:        #e9e1d3;
+  --bg2:       #ddd3c2;
+  --bg3:       #efe8dc;
+  --bg4:       #d3c7b3;
   --green:     #2f5a26;
-  --green-lt:  #294f21;
+  --green-lt:  #264b1e;
   --leaf:      #4d8835;
   --on-green:  #ffffff;
-  --white:     #1c1d18; /* primary ink (~14:1 on cream) */
-  --dim:       #433f36; /* secondary readable text (~8.5:1 on cream) */
-  --dim2:      #6a6457; /* decorative only (~4.8:1 on cream) */
-  --dim3:      rgba(28,29,24,.12);
-  --border:    #d2c7b4;
-  --border-h:  #ab9c84;
-  --alu-line:  linear-gradient(90deg, #2f5a26 0%, #8f8878 38%, #d2c8b6 62%, rgba(143,136,120,.25) 100%);
-  --alu-rule:  linear-gradient(90deg, transparent 0%, rgba(120,112,96,.42) 20%, rgba(255,255,255,.7) 50%, rgba(120,112,96,.42) 80%, transparent 100%);
-  --ext-stroke: rgba(28,29,24,.58);
-  --ext-accent: #2f5a26;
-  --ext-glass:  rgba(47,90,38,.12);
-  --ext-sweep:  linear-gradient(115deg, transparent 30%, rgba(255,255,255,.68) 49%, rgba(232,226,214,.35) 54%, transparent 72%);
-  --nav-bg:    rgba(243,238,229,.92);
-  --nav-bg-s:  rgba(243,238,229,.98);
-  --mob-bg:    rgba(233,225,211,.98);
-  --hero-a:    rgba(77,136,53,.14);
-  --hero-b:    rgba(210,199,180,.62);
-  --hero-c:    rgba(233,225,211,.45);
-  --hover-bg:  rgba(28,29,24,.045);
-  --shadow-lg: 0 12px 34px rgba(28,29,24,.11);
-  --shadow-sm: 0 4px 18px rgba(28,29,24,.08);
-  --thanks-bg: #e2f0d7;
-  --thanks-fg: #1f3e19;
-  --placeholder: rgba(28,29,24,.52);
-  --input-bg:  #faf7f1;
+  --white:     #1b1c17; /* primary ink (~12:1 on #e9e1d3) */
+  --dim:       #3c382f; /* secondary readable text (~7.8:1 on #e9e1d3) */
+  --dim2:      #5e584c; /* decorative only (~5.0:1 on #e9e1d3) */
+  --dim3:      rgba(27,28,23,.14);
+  --border:    #c7bba6;
+  --border-h:  #9e9078;
+  --alu-line:  linear-gradient(90deg, #2f5a26 0%, #837b6c 38%, #c9beaa 62%, rgba(131,123,108,.25) 100%);
+  --alu-rule:  linear-gradient(90deg, transparent 0%, rgba(105,97,82,.42) 20%, rgba(255,255,255,.58) 50%, rgba(105,97,82,.42) 80%, transparent 100%);
+  --ext-stroke: rgba(27,28,23,.62);
+  --ext-accent: #264b1e;
+  --ext-glass:  rgba(47,90,38,.14);
+  --ext-sweep:  linear-gradient(115deg, transparent 30%, rgba(255,255,255,.62) 49%, rgba(233,225,211,.35) 54%, transparent 72%);
+  --nav-bg:    rgba(233,225,211,.92);
+  --nav-bg-s:  rgba(233,225,211,.98);
+  --mob-bg:    rgba(221,211,194,.98);
+  --hero-a:    rgba(77,136,53,.13);
+  --hero-b:    rgba(199,187,166,.55);
+  --hero-c:    rgba(221,211,194,.45);
+  --hover-bg:  rgba(27,28,23,.05);
+  --shadow-lg: 0 12px 34px rgba(27,28,23,.12);
+  --shadow-sm: 0 4px 18px rgba(27,28,23,.09);
+  --thanks-bg: #dcebd1;
+  --thanks-fg: #1c3a16;
+  --placeholder: rgba(27,28,23,.52);
+  --input-bg:  #efe8dc;
 
   /* Radius tokens */
   --r:         12px;

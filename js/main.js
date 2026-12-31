@@ -19,7 +19,7 @@
     if (isDark) document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#080a08' : '#f3eee5');
+    if (meta) meta.setAttribute('content', isDark ? '#080a08' : '#e9e1d3');
     document.querySelectorAll('.theme-toggle').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isDark));
       btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
