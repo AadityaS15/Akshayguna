@@ -325,4 +325,77 @@
       window.fbq('track', 'Contact', { content_name: src });
     }
   });
+
+  /* 8 ── Brushed-light specular sheen on hovered cards (pointer-scoped, zero idle loops) */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReduced) {
+    document.querySelectorAll('.prod-card, .tool-card, .link-card, .work-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
+    });
+  }
+
+  /* 9 ── Live "How It Works" vertical extrusion track & active step highlight */
+  const procList = document.querySelector('.process-list');
+  if (procList) {
+    const track = document.createElement('div');
+    track.className = 'process-track';
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('div');
+    fill.className = 'process-track-fill';
+    track.appendChild(fill);
+    procList.prepend(track);
+
+    const steps = Array.from(procList.querySelectorAll('.process-step'));
+    let pTick = false;
+    const updateProcess = () => {
+      const r = procList.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.62;
+      const pct = Math.min(1, Math.max(0, (triggerY - r.top) / r.height));
+      fill.style.transform = `scaleY(${pct})`;
+      steps.forEach((step) => {
+        const sr = step.getBoundingClientRect();
+        step.classList.toggle('is-active', sr.top < triggerY && sr.bottom > 100);
+      });
+      pTick = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!pTick) {
+        requestAnimationFrame(updateProcess);
+        pTick = true;
+      }
+    }, { passive: true });
+    updateProcess();
+  }
+
+  /* 10 ── Smooth animated FAQ <details> open/close */
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector('.faq-answer');
+    if (!summary || !answer) return;
+
+    // Wrap answer in grid-rows animator
+    const wrap = document.createElement('div');
+    wrap.className = 'faq-body';
+    answer.parentNode.insertBefore(wrap, answer);
+    wrap.appendChild(answer);
+
+    if (prefersReduced) return;
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (item.open) {
+        wrap.style.gridTemplateRows = '0fr';
+        wrap.style.opacity = '0';
+        window.setTimeout(() => { item.open = false; }, 320);
+      } else {
+        item.open = true;
+        requestAnimationFrame(() => {
+          wrap.style.gridTemplateRows = '1fr';
+          wrap.style.opacity = '1';
+        });
+      }
+    });
+  });
 })();
